@@ -1485,6 +1485,8 @@ html.calm *, html.calm *::before, html.calm *::after { animation: none !importan
     var KB = [
       { w: 3, k: ['who are you', 'what are you', 'are you ai', 'are you real', 'your name', 'chatgpt', 'claude', 'jarvis', 'sage', 'robot', 'bot'],
         a: function () { return { t: "I am S.A.G.E., Sagar's Assistant for Guidance and Engagement, a scripted assistant built into this page. I run in your browser and answer only from what is written here, so I am not a general AI. For anything else, email Sagar directly.", ch: ['Who is Sagar?', 'Contact'] }; } },
+      { w: 9, k: ['legit', 'legitimate', 'genuine', 'real', 'fake', 'proof', 'prove', 'evidence', 'verify', 'trust', 'trustworthy', 'credible', 'credibility', 'reliable', 'scam', 'authentic', 'can i trust', 'is he real', 'is sagar real', 'how good', 'worth', 'why hire', 'why should'],
+        a: function () { return { t: "Everything here can be checked yourself. Public code: two Django projects on GitHub, Fitness Hub and LinkPulse, with the full commit history. Live apps: both are deployed and open to try, and LinkPulse has a sample report with demo data. Numbers: 439 automated tests (162 + 277) that GitHub Actions runs on every change, plus bandit and pip-audit security scans on LinkPulse. Experience: a two-year on-the-job training in Python with Django at Shivapuri Secondary College. To be open about it: both projects are personal projects built with AI assistance, Sagar designed the features, reviewed and tested the code and deployed them, and no paid job history or certificates are listed yet. Ask him anything about the code, or contact him to verify directly.", go: 'work', links: [['Fitness Hub code', SITE.repo], ['LinkPulse code', SITE.repo2], ['LinkPulse live', 'https://linkpulse-xy0s.onrender.com'], ['Fitness Hub live', 'https://fitness-hub-tz2k.onrender.com'], ['GitHub profile', SITE.github], ['LinkedIn', SITE.linkedin]], ch: ['Show projects', 'Contact'] }; } },
       { w: 1, k: ['hello', 'hi', 'hey', 'namaste', 'yo', 'sup'], a: function () { return { t: greet(), ch: CH.slice(0, 4) }; } },
       { w: 1, k: ['who is', 'bio', 'introduce', 'about sagar', 'about him', 'sagar', 'shahi', 'himself'],
         a: function () { return { t: "Sagar Shahi is a computer engineering student and developer in Kathmandu. He builds software and web applications with Python, Django, Java and C++, and he is open to internships, jobs and freelance work.", ch: ['Show projects', 'What are his skills?', 'Contact'] }; } },
@@ -1761,7 +1763,7 @@ html.calm *, html.calm *::before, html.calm *::after { animation: none !importan
       q = (q || '').trim(); if (!q || busy) return;
       add('me', q); input.value = ''; chipsEl.textContent = '';
       panel.classList.remove('min');
-      if (cmd(q)) return;
+      if (!/\b(proof|evidence|legit|legitimate|genuine|verify|trust|real|fake|scam)\b/i.test(q) && cmd(q)) return;
       var gk = general(q); if (gk) { reply(gk); return; }
       var e = match(q), ks = e ? score(q, e) : 0, bc = bestChunk(q);
       if (bc && ((bc.s >= 3 && bc.s > ks) || (!e && bc.s >= 1))) { reply(chunkReply(bc.c)); return; }
