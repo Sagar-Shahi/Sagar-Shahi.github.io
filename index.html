@@ -1694,15 +1694,79 @@ html.calm *, html.calm *::before, html.calm *::after { animation: none !importan
       var lead = c.k === 'faq' ? 'From his FAQ: ' : c.t ? c.t + '. ' : '';
       return { t: lead + txt, go: NAVL[c.s] ? c.s : null, ch: CH.slice(0, 3) };
     }
+
+    /* basic general knowledge, so SAGE is not stuck on a question outside the page. Short, factual, checked by hand. */
+    var GEN = [
+      [['python'], 'Python is a popular, readable programming language used for web backends, automation, data work and AI. Sagar uses it daily with Django.'],
+      [['django'], 'Django is a Python web framework that gives you accounts, an admin, a database layer (ORM), forms and security defaults out of the box. Both of Sagar\'s projects are built with it.'],
+      [['drf', 'django rest framework'], 'Django REST Framework is a toolkit on top of Django for building REST APIs: serializers, authentication, permissions and throttling.'],
+      [['java'], 'Java is a statically typed, object-oriented language that runs on the JVM. It is widely used for enterprise backends and Android. Sagar is studying it.'],
+      [['c++', 'cpp'], 'C++ is a fast, compiled language with manual memory control, used for systems, games and performance-critical software. Sagar is studying it.'],
+      [['javascript', 'js'], 'JavaScript is the language of the browser. It makes pages interactive and, with Node.js, can also run on servers.'],
+      [['html'], 'HTML is the markup language that gives a web page its structure: headings, paragraphs, links, images and forms.'],
+      [['css'], 'CSS controls how HTML looks: colours, fonts, spacing and layout, including responsive layouts for phones and desktops.'],
+      [['api'], 'An API (application programming interface) is a defined way for one program to talk to another, for example an app asking a server for data over HTTP.'],
+      [['rest', 'rest api', 'restful'], 'REST is a style of web API where resources have URLs and you use HTTP methods: GET to read, POST to create, PUT or PATCH to update, DELETE to remove. Data usually travels as JSON.'],
+      [['json'], 'JSON is a lightweight text format for data, made of objects and lists, such as {"name": "Sagar"}. Most web APIs use it.'],
+      [['http', 'https'], 'HTTP is the protocol browsers and servers use to exchange pages and data. HTTPS is the same thing encrypted with TLS, so others on the network cannot read or alter it.'],
+      [['git'], 'Git is a version control system that records every change to your code so you can go back, compare and work in branches.'],
+      [['github'], 'GitHub is a website that hosts Git repositories and adds collaboration: pull requests, issues, and automation with GitHub Actions.'],
+      [['github actions', 'ci', 'ci/cd', 'continuous integration'], 'Continuous integration means automatically running tests and checks on every change. GitHub Actions is GitHub\'s tool for doing that.'],
+      [['database', 'db', 'dbms'], 'A database stores data in an organised way so it can be searched and changed quickly. A DBMS is the software that manages it, such as PostgreSQL, MySQL or SQLite.'],
+      [['sql'], 'SQL is the language for querying relational databases, for example SELECT name FROM members WHERE active = 1.'],
+      [['orm'], 'An ORM maps database tables to objects in code, so you write Python instead of raw SQL. Django has one built in.'],
+      [['oop', 'object oriented programming', 'object-oriented programming'], 'Object-oriented programming organises code into classes and objects that bundle data with behaviour. Its core ideas are encapsulation, inheritance, polymorphism and abstraction.'],
+      [['algorithm', 'algorithms'], 'An algorithm is a step-by-step procedure for solving a problem, such as searching a list or sorting numbers.'],
+      [['data structure', 'data structures'], 'A data structure is a way of organising data in memory, such as an array, linked list, stack, queue, hash table or tree, each good at different operations.'],
+      [['frontend', 'front end', 'front-end'], 'Frontend is the part of an app users see and touch: the browser interface built with HTML, CSS and JavaScript.'],
+      [['backend', 'back end', 'back-end'], 'Backend is the server side of an app: business logic, databases, authentication and APIs. It is where Sagar mainly works.'],
+      [['full stack', 'fullstack', 'full-stack'], 'A full-stack developer works on both the frontend and the backend of an application.'],
+      [['framework'], 'A framework is a ready-made structure for building software. It decides how code is organised and handles common jobs so you do not start from zero.'],
+      [['hashing', 'argon2', 'password hashing'], 'Hashing turns a password into a fixed scrambled value that cannot be reversed. Argon2 is a modern, deliberately slow hashing algorithm, which makes stolen hashes costly to crack. Both of Sagar\'s projects use it.'],
+      [['qr code', 'qr'], 'A QR code is a square barcode that a phone camera reads, usually to open a web link.'],
+      [['utm', 'utm parameters'], 'UTM parameters are tags added to a link, like utm_source and utm_campaign, so analytics can show which campaign a visit came from.'],
+      [['ssrf'], 'SSRF (server-side request forgery) is an attack where a server is tricked into requesting internal addresses. Apps defend by only fetching public addresses, which is how LinkPulse\'s link check works.'],
+      [['bug'], 'A bug is a mistake in a program that makes it behave wrongly. Finding and fixing them is called debugging.'],
+      [['ai', 'artificial intelligence'], 'Artificial intelligence is software that performs tasks that normally need human judgement, such as understanding language or images. I am not one: I am a scripted assistant that answers from this page and a small built-in list of basics.'],
+      [['internet'], 'The internet is the global network of connected computers. The web, which runs over it, is the collection of pages and apps you open in a browser.'],
+      [['operating system', 'os'], 'An operating system, such as Windows, Linux or Android, manages a computer\'s hardware and runs programs. Sagar is studying operating systems.'],
+      [['coa', 'computer organization', 'computer organisation', 'computer organization and architecture'], 'Computer organization and architecture (COA) covers how a computer works inside: CPU, memory, buses, instruction sets and input and output. Sagar is studying it.'],
+      [['cpu'], 'The CPU is the processor that executes a computer\'s instructions.'],
+      [['ram'], 'RAM is a computer\'s fast, temporary working memory. It clears when power is off.'],
+      [['docker'], 'Docker packages an app and everything it needs into a container, so it runs the same on any machine. It is not on Sagar\'s skills list yet, though his live demos deploy from a Dockerfile.'],
+      [['react'], 'React is a JavaScript library for building user interfaces from components. It is not on Sagar\'s listed skills.'],
+      [['linux'], 'Linux is a free, open-source operating system family that powers most servers.'],
+      [['postgresql', 'postgres'], 'PostgreSQL is a powerful open-source relational database. Sagar\'s live LinkPulse supports it through Django.'],
+      [['nepal'], 'Nepal is a country in South Asia between India and China. Its capital is Kathmandu and it is home to Mount Everest.'],
+      [['kathmandu'], 'Kathmandu is the capital and largest city of Nepal, in a valley in the Himalayan foothills. Sagar is based there.'],
+      [['everest', 'mount everest'], 'Mount Everest, on the Nepal and China border, is the highest mountain above sea level at about 8,849 metres.'],
+      [['nepali'], 'Nepali is the official language of Nepal, written in the Devanagari script. It is Sagar\'s native language.']
+    ];
+    function general(q) {
+      var low = q.toLowerCase().replace(/[?!.]+$/, '').trim();
+      var m = low.match(/^(?:what(?:'s| is| are)|whats|define|explain|meaning of|tell me about|what does)\s+(?:a |an |the )?(.+?)(?: mean| stand for)?$/);
+      var d = /\b(?:date|day)\b.*\b(?:today|now)\b|^(?:today'?s? date|what day is it|what is today|what'?s today)/.test(low);
+      if (d) { var n = new Date(); try { return { t: 'Today is ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kathmandu', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(n) + ' in Nepal. The time there is ' + npt() + '.', ch: ['Who is Sagar?'] }; } catch (e) {} }
+      var ex = low.replace(/^(?:what(?:'s| is)|whats|calculate|compute|solve)\s+/, '').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-').replace(/\b(?:times|multiplied by|into)\b/g, '*').replace(/\b(?:divided by|over)\b/g, '/').replace(/[x×]/g, '*').replace(/\^/g, '**').replace(/,/g, '');
+      if (/^[\d\s+\-*/().%]+$/.test(ex) && /\d/.test(ex) && /[+\-*/%]/.test(ex) && ex.length < 60) {
+        try { var v = Function('"use strict";return (' + ex + ')')(); if (typeof v === 'number' && isFinite(v)) return { t: ex.replace(/\*\*/g, '^').replace(/\*/g, ' × ').replace(/\s+/g, ' ').trim() + ' = ' + (Math.round(v * 1e9) / 1e9), ch: ['Who is Sagar?'] }; } catch (e) {}
+      }
+      var cap = low.match(/capital of (nepal|india|china)/); if (cap) return { t: { nepal: 'The capital of Nepal is Kathmandu.', india: 'The capital of India is New Delhi.', china: 'The capital of China is Beijing.' }[cap[1]], ch: ['Who is Sagar?'] };
+      var topic = m ? m[1].trim() : null, i, j;
+      if (!topic) return null;
+      for (i = 0; i < GEN.length; i++) for (j = 0; j < GEN[i][0].length; j++) if (GEN[i][0][j] === topic) return { t: GEN[i][1], ch: ['What are his skills?', 'Show projects'] };
+      return null;
+    }
     function ask(q) {
       q = (q || '').trim(); if (!q || busy) return;
       add('me', q); input.value = ''; chipsEl.textContent = '';
       panel.classList.remove('min');
       if (cmd(q)) return;
+      var gk = general(q); if (gk) { reply(gk); return; }
       var e = match(q), ks = e ? score(q, e) : 0, bc = bestChunk(q);
       if (bc && ((bc.s >= 3 && bc.s > ks) || (!e && bc.s >= 1))) { reply(chunkReply(bc.c)); return; }
       if (e) { reply(e.a()); return; }
-      reply({ t: "I only know what is written on this page, and I could not find that. Try his projects, skills, services, how he works, education, languages or how to contact him.", ch: CH.slice(0, 4) });
+      reply({ t: "I know what is written on this page plus some programming and general basics, and I could not find that. Try his projects, skills, services, how he works, education, languages or how to contact him.", ch: CH.slice(0, 4) });
     }
     function toggle(open) {
       panel.hidden = !open; launch.setAttribute('aria-expanded', open ? 'true' : 'false');
